@@ -1,7 +1,7 @@
 # Yêu cầu cho lệnh `rename`
 
-Họ tên: ...
-Lớp: ...
+Họ tên: Ngô Thị Hoài Phương
+Lớp: CNTT4
 
 Nhiệm vụ: viết khung bốn phần cho lệnh mới `rename`, dựa trên `HOP_DONG.md` (hợp đồng app hiện tại) và đề bài bên dưới. Việc giao cho agent làm ở Chặng 5 của `../CAC_BUOC.md`.
 
@@ -21,11 +21,27 @@ Thêm lệnh `rename <số> <tên mới>`: đổi tên một việc đã có.
 Giữ đúng bốn nhãn đầu dòng. Tiêu chí hoàn thành 5 đến 7 gạch; mỗi gạch là một lệnh cụ thể cộng kết quả mong đợi.
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Bổ sung lệnh `rename <số> <tên mới>` vào ứng dụng Todo để đổi tên một việc đã tồn tại, đồng thời giữ nguyên số thứ tự, trạng thái và dữ liệu của các việc khác.
+
+Bối cảnh: Ứng dụng Todo hiện tại được triển khai trong tệp `todo.js`, hỗ trợ ba lệnh `add`, `list`, `done`. Dữ liệu công việc được lưu trong `todos.json`. Agent cần đọc `HOP_DONG.md` để hiểu hợp đồng hiện tại và chỉ bổ sung chức năng `rename`, không thay đổi hành vi của các lệnh cũ.
+
+Ràng buộc:
+- Chỉ được sửa tệp `todo.js`.
+- Không cài đặt thêm gói npm.
+- Không thay đổi cấu trúc hoặc cách lưu dữ liệu trong `todos.json`.
+- Không làm thay đổi chức năng và kết quả của ba lệnh `add`, `list`, `done`.
+- Tên mới hỗ trợ nhiều từ, kể cả khi người dùng không đặt trong dấu nháy.
+- Khi đổi tên thành công, phải giữ nguyên ID và trạng thái hoàn thành của công việc.
+- Khi có lỗi, chỉ in một dòng thông báo lý do, thoát với mã 1 và không thay đổi dữ liệu.
+
 Tiêu chí hoàn thành:
-- ...
+- `node todo.js rename 1 "Đặt phòng họp mới"` → In `Đã đổi tên #1: Đặt phòng họp -> Đặt phòng họp mới`; list hiển thị tên mới, giữ nguyên số và trạng thái.
+- `node todo.js rename 2 Gửi lịch demo cho khách` → In `Đã đổi tên #2: Gửi lịch demo -> Gửi lịch demo cho khách`; nhận đầy đủ tên mới không cần dấu nháy.
+- `node todo.js rename abc "Tên mới"` → In một dòng báo số không hợp lệ, thoát mã 1 và dữ liệu không thay đổi.
+- `node todo.js rename 99 "Tên mới"` → In một dòng báo số không tồn tại, thoát mã 1 và dữ liệu không thay đổi.
+- `node todo.js rename 1` → In một dòng báo thiếu tên mới, thoát mã 1 và dữ liệu không thay đổi.
+- `node todo.js rename 1 ""` → In một dòng báo tên mới rỗng, thoát mã 1 và dữ liệu không thay đổi.
+- `node todo.js add "Việc mới"`, `node todo.js list` và `node todo.js done 1` → Ba lệnh cũ vẫn hoạt động như trước.
 ```
 
 ## Tự kiểm
